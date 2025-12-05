@@ -9,6 +9,7 @@ function getInput(){
 }
 
 function createGrid(size){
+    container.innerHTML = '';
     for(let i = 1; i <= size * size; i++){
         const grid = document.createElement("div");
         grid.classList.add("grid");
