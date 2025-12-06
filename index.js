@@ -1,11 +1,21 @@
 const container = document.querySelector('.container');
 const button = document.querySelector('button');
+const input = document.getElementById("grid-size");
+const inputSection = document.querySelector('.inputSection');
+const errorMessage = document.querySelector('.errorMessage')
 
 function getInput(){
-      let gridSize = 0
-      gridSize = document.getElementById('grid-size').value;
-      console.log(gridSize)
-      return gridSize;
+    errorMessage.textContent = '';
+    if(input.value < 2 || input.value > 100 || isNaN(input.value)){
+        errorMessage.textContent = "Invalid value, Choose a number from 2 to 100";
+        
+    }
+    else{ 
+        let gridSize = 0
+        gridSize = input.value;
+        return gridSize;
+    }
+
 }
 
 function createGrid(size){
@@ -18,6 +28,7 @@ function createGrid(size){
         container.appendChild(grid);
     }
 }
+
 
 
 
