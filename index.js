@@ -26,9 +26,13 @@ function createGrid(size){
         grid.style.flex = `0 0 calc(100% / ${size}`;
         grid.style.height = `calc(100% / ${size}`;
         container.appendChild(grid);
+
+        grid.addEventListener('mouseleave', function(){
+            grid.style.backgroundColor = "black";
+            grid.style.transition = "0.2s";
+        })
     }
 }
-
 
 
 
